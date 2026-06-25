@@ -1,0 +1,11 @@
+build/
+node_modules/
+*.node
+*.obj
+*.pdb
+*.ilk
+*.log
+package-lock.json
+.vscode/
+asset/showoff1.png
+asset/showoff2-redacted-preview.png

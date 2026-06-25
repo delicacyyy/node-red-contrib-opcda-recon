@@ -1,0 +1,50 @@
+[
+  {
+    "id": "0efad8119c8be202",
+    "type": "tab",
+    "label": "OPC DA subscription demo",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "0d9dd8333e652ece",
+    "type": "opcda-connection",
+    "name": "Remote OPC DA",
+    "host": "192.0.2.10",
+    "domain": "DOMAIN"
+  },
+  {
+    "id": "781e4a77e0eb0582",
+    "type": "opcda-subscribe",
+    "z": "0efad8119c8be202",
+    "name": "Subscribe Kepware demo items",
+    "connection": "0d9dd8333e652ece",
+    "progId": "Kepware.KEPServerEX.V6",
+    "itemIds": "Channel1.Device1.Tag1\nChannel1.Device1._System._ScanRateMs",
+    "updateRateMs": 1000,
+    "x": 200,
+    "y": 100,
+    "wires": [
+      [
+        "f458459f8d5808be"
+      ]
+    ]
+  },
+  {
+    "id": "f458459f8d5808be",
+    "type": "debug",
+    "z": "0efad8119c8be202",
+    "name": "Subscription change",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 490,
+    "y": 100,
+    "wires": []
+  }
+]

@@ -1,0 +1,9 @@
+build/
+node_modules/
+*.node
+*.obj
+*.pdb
+*.ilk
+*.log
+package-lock.json
+.vscode/

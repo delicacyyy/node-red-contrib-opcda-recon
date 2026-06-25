@@ -1,0 +1,95 @@
+[
+  {
+    "id": "8720e66c70c62678",
+    "type": "tab",
+    "label": "OPC DA paged browser demo",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "e6a5c7246358a377",
+    "type": "opcda-connection",
+    "name": "Remote OPC DA",
+    "host": "192.0.2.10",
+    "domain": "DOMAIN"
+  },
+  {
+    "id": "b935723d18be0e65",
+    "type": "inject",
+    "z": "8720e66c70c62678",
+    "name": "Emit selected items",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 140,
+    "y": 100,
+    "wires": [
+      [
+        "e07ec487b21c4ad5"
+      ]
+    ]
+  },
+  {
+    "id": "e07ec487b21c4ad5",
+    "type": "opcda-browse-paged",
+    "z": "8720e66c70c62678",
+    "name": "Pick items",
+    "connection": "e6a5c7246358a377",
+    "progId": "Kepware.KEPServerEX.V6",
+    "filter": "",
+    "page": 1,
+    "pageSize": 100,
+    "itemId": "",
+    "itemIds": "",
+    "x": 360,
+    "y": 100,
+    "wires": [
+      [
+        "df740c19339b82c0"
+      ]
+    ]
+  },
+  {
+    "id": "df740c19339b82c0",
+    "type": "opcda-read-batch",
+    "z": "8720e66c70c62678",
+    "name": "",
+    "connection": "e6a5c7246358a377",
+    "progId": "",
+    "itemIds": "",
+    "chunkSize": 500,
+    "x": 560,
+    "y": 100,
+    "wires": [
+      [
+        "cf41d7cb31febcbb"
+      ]
+    ]
+  },
+  {
+    "id": "cf41d7cb31febcbb",
+    "type": "debug",
+    "z": "8720e66c70c62678",
+    "name": "Read selected items",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 790,
+    "y": 100,
+    "wires": []
+  }
+]

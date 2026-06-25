@@ -1,0 +1,722 @@
+<script type="text/javascript">
+    RED.nodes.registerType("opcda-connection", {
+        category: "config",
+        defaults: {
+            name: { value: "" },
+            host: { value: "", required: true },
+            domain: { value: "" }
+        },
+        credentials: {
+            username: { type: "text" },
+            password: { type: "password" }
+        },
+        label: function () {
+            return this.name || this.host || "OPC DA connection";
+        }
+    });
+</script>
+
+<script type="text/html" data-template-name="opcda-connection">
+    <div class="form-row">
+        <label for="node-config-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-config-input-name">
+    </div>
+    <div class="form-row">
+        <label for="node-config-input-host"><i class="fa fa-globe"></i> Host</label>
+        <input type="text" id="node-config-input-host" placeholder="opc-server-host">
+    </div>
+    <div class="form-row">
+        <label for="node-config-input-domain"><i class="fa fa-sitemap"></i> Domain</label>
+        <input type="text" id="node-config-input-domain" placeholder="optional">
+    </div>
+    <div class="form-row">
+        <label for="node-config-input-username"><i class="fa fa-user"></i> Username</label>
+        <input type="text" id="node-config-input-username">
+    </div>
+    <div class="form-row">
+        <label for="node-config-input-password"><i class="fa fa-lock"></i> Password</label>
+        <input type="password" id="node-config-input-password">
+    </div>
+</script>
+
+<script type="text/html" data-help-name="opcda-connection">
+    <p>Shared OPC DA/DCOM connection settings. Credentials are stored using Node-RED credentials.</p>
+</script>
+
+<script type="text/javascript">
+    RED.nodes.registerType("opcda-discover", {
+        category: "OPC DA",
+        color: "#d8bfd8",
+        defaults: {
+            name: { value: "" },
+            connection: { value: "", type: "opcda-connection", required: true }
+        },
+        inputs: 1,
+        outputs: 1,
+        icon: "font-awesome/fa-search",
+        label: function () {
+            return this.name || "opcda discover";
+        }
+    });
+</script>
+
+<script type="text/html" data-template-name="opcda-discover">
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name">
+    </div>
+    <div class="form-row">
+        <label for="node-input-connection"><i class="fa fa-globe"></i> Connection</label>
+        <input type="text" id="node-input-connection">
+    </div>
+</script>
+
+<script type="text/html" data-help-name="opcda-discover">
+    <p>Discovers OPC DA 3.0, 2.0, and 1.0 servers via remote OPCEnum.</p>
+    <p>Outputs <code>msg.payload.servers</code>.</p>
+</script>
+
+<script type="text/javascript">
+    RED.nodes.registerType("opcda-status", {
+        category: "OPC DA",
+        color: "#d8bfd8",
+        defaults: {
+            name: { value: "" },
+            connection: { value: "", type: "opcda-connection", required: true },
+            progId: { value: "", required: true }
+        },
+        inputs: 1,
+        outputs: 1,
+        icon: "font-awesome/fa-info-circle",
+        label: function () {
+            return this.name || "opcda status";
+        }
+    });
+</script>
+
+<script type="text/html" data-template-name="opcda-status">
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name">
+    </div>
+    <div class="form-row">
+        <label for="node-input-connection"><i class="fa fa-globe"></i> Connection</label>
+        <input type="text" id="node-input-connection">
+    </div>
+    <div class="form-row">
+        <label for="node-input-progId"><i class="fa fa-cog"></i> ProgID</label>
+        <input type="text" id="node-input-progId" placeholder="Kepware.KEPServerEX.V6">
+    </div>
+</script>
+
+<script type="text/html" data-help-name="opcda-status">
+    <p>Reads OPC server status. <code>msg.progId</code> may override the configured ProgID.</p>
+</script>
+
+<script type="text/javascript">
+    RED.nodes.registerType("opcda-browse", {
+        category: "OPC DA",
+        color: "#d8bfd8",
+        defaults: {
+            name: { value: "" },
+            connection: { value: "", type: "opcda-connection", required: true },
+            progId: { value: "", required: true },
+            limit: { value: 100, validate: RED.validators.number() }
+        },
+        inputs: 1,
+        outputs: 1,
+        icon: "font-awesome/fa-list",
+        label: function () {
+            return this.name || "opcda browse";
+        }
+    });
+</script>
+
+<script type="text/html" data-template-name="opcda-browse">
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name">
+    </div>
+    <div class="form-row">
+        <label for="node-input-connection"><i class="fa fa-globe"></i> Connection</label>
+        <input type="text" id="node-input-connection">
+    </div>
+    <div class="form-row">
+        <label for="node-input-progId"><i class="fa fa-cog"></i> ProgID</label>
+        <input type="text" id="node-input-progId">
+    </div>
+    <div class="form-row">
+        <label for="node-input-limit"><i class="fa fa-sort-numeric-asc"></i> Limit</label>
+        <input type="number" id="node-input-limit">
+    </div>
+</script>
+
+<script type="text/html" data-help-name="opcda-browse">
+    <p>Browses the server address space using OPC DA browser interfaces.</p>
+</script>
+
+<script type="text/javascript">
+    RED.nodes.registerType("opcda-browse-paged", {
+        category: "OPC DA",
+        color: "#d8bfd8",
+        defaults: {
+            name: { value: "" },
+            connection: { value: "", type: "opcda-connection", required: true },
+            progId: { value: "", required: true },
+            filter: { value: "" },
+            page: { value: 1, validate: RED.validators.number() },
+            pageSize: { value: 100, validate: RED.validators.number() },
+            itemId: { value: "" },
+            itemIds: { value: "" }
+        },
+        inputs: 1,
+        outputs: 1,
+        icon: "font-awesome/fa-list-alt",
+        label: function () {
+            return this.name || this.itemId || "opcda browse paged";
+        },
+        oneditprepare: function () {
+            const setStatus = function (text, isError) {
+                $("#node-input-browser-status")
+                    .text(text || "")
+                    .css("color", isError ? "#b00020" : "#555");
+            };
+
+            const parseItems = function (value) {
+                const text = String(value || "").trim();
+                if (!text) {
+                    return [];
+                }
+                if (text.charAt(0) === "[") {
+                    try {
+                        const parsed = JSON.parse(text);
+                        if (Array.isArray(parsed)) {
+                            return parsed.map(function (item) {
+                                return String(item).trim();
+                            }).filter(Boolean);
+                        }
+                    } catch (error) {
+                        // Treat malformed JSON as plain text while the editor is open.
+                    }
+                }
+                return text.split(/\r?\n/).map(function (line) {
+                    return line.trim();
+                }).filter(Boolean);
+            };
+
+            const uniqueItems = function (items) {
+                const seen = {};
+                const result = [];
+                (items || []).forEach(function (item) {
+                    const value = String(item || "").trim();
+                    if (value && !seen[value]) {
+                        seen[value] = true;
+                        result.push(value);
+                    }
+                });
+                return result;
+            };
+
+            const selectedItems = function () {
+                const values = parseItems($("#node-input-itemIds").val());
+                if (values.length) {
+                    return values;
+                }
+                return parseItems($("#node-input-itemId").val());
+            };
+
+            const setSelectedItems = function (items) {
+                const values = uniqueItems(items);
+                $("#node-input-itemIds").val(values.join("\n"));
+                $("#node-input-itemId").val(values[0] || "");
+                $("#node-input-selectedItemsDisplay").val(values.join("\n"));
+                $("#node-input-selectedItemsCount").text(values.length
+                    ? `${values.length} selected`
+                    : "No items selected");
+
+                $(".opcda-recon-browser-item").removeClass("selected");
+                $(".opcda-recon-browser-checkbox").prop("checked", false);
+                values.forEach(function (itemId) {
+                    $(".opcda-recon-browser-item").filter(function () {
+                        return $(this).attr("data-item-id") === itemId;
+                    }).addClass("selected")
+                      .find(".opcda-recon-browser-checkbox")
+                      .prop("checked", true);
+                });
+            };
+
+            const isSelected = function (itemId) {
+                return selectedItems().indexOf(itemId) !== -1;
+            };
+
+            const toggleSelectedItem = function (itemId, checked) {
+                let values = selectedItems();
+                if (checked) {
+                    values.push(itemId);
+                } else {
+                    values = values.filter(function (existing) {
+                        return existing !== itemId;
+                    });
+                }
+                setSelectedItems(values);
+            };
+
+            const updateButtons = function (result) {
+                const page = Number.parseInt($("#node-input-page").val(), 10) || 1;
+                $("#node-input-browser-prev").prop("disabled", page <= 1);
+                $("#node-input-browser-next").prop("disabled", !result || !result.hasMore);
+            };
+
+            const renderResult = function (result) {
+                $("#node-input-page").val(result.page || 1);
+                $("#node-input-pageSize").val(result.pageSize || $("#node-input-pageSize").val());
+
+                const cache = result.cache || {};
+                const cacheText = result.browseMode === "flat-cache"
+                    ? `Cache: ${cache.itemsCached || 0} items cached`
+                    : `Cache: ${cache.pagesCached || 0} pages cached`;
+                $("#node-input-browser-mode").text(`Browse mode: ${result.browseModeLabel || "unknown"}`);
+                $("#node-input-browser-cache").text(cacheText);
+                $("#node-input-browser-count").text(`Page count: ${result.count || 0}${result.hasMore ? " (more available)" : ""}`);
+
+                const list = $("#node-input-browser-list");
+                list.empty();
+                const items = result.items || [];
+                if (!items.length) {
+                    $("<div>")
+                        .addClass("opcda-recon-browser-empty")
+                        .text("No items on this page.")
+                        .appendTo(list);
+                }
+                items.forEach(function (itemId) {
+                    const row = $("<div>")
+                        .addClass("opcda-recon-browser-item")
+                        .attr("data-item-id", itemId);
+                    $("<input>")
+                        .addClass("opcda-recon-browser-checkbox")
+                        .attr("type", "checkbox")
+                        .prop("checked", isSelected(itemId))
+                        .on("change", function () {
+                            toggleSelectedItem(itemId, $(this).prop("checked"));
+                        })
+                        .appendTo(row);
+                    $("<span>")
+                        .addClass("opcda-recon-browser-item-label")
+                        .text(itemId)
+                        .appendTo(row);
+                    row.appendTo(list);
+                });
+                setSelectedItems(selectedItems());
+                updateButtons(result);
+                setStatus("Loaded page " + (result.page || 1), false);
+            };
+
+            const requestPage = function (refresh) {
+                const connectionId = $("#node-input-connection").val();
+                const progId = ($("#node-input-progId").val() || "").trim();
+                const page = Math.max(1, Number.parseInt($("#node-input-page").val(), 10) || 1);
+                const pageSize = Math.max(1, Number.parseInt($("#node-input-pageSize").val(), 10) || 100);
+                if (!connectionId) {
+                    setStatus("Choose and deploy an OPC DA connection first.", true);
+                    return;
+                }
+                if (!progId) {
+                    setStatus("ProgID is required.", true);
+                    return;
+                }
+                setStatus("Loading page " + page + "...", false);
+                $("#node-input-browser-load,#node-input-browser-go,#node-input-browser-prev,#node-input-browser-next")
+                    .prop("disabled", true);
+                $.ajax({
+                    url: "opcda-recon/browse-page",
+                    method: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify({
+                        connectionId,
+                        progId,
+                        filter: $("#node-input-filter").val() || "",
+                        page,
+                        pageSize,
+                        refresh: !!refresh
+                    })
+                }).done(function (result) {
+                    renderResult(result);
+                }).fail(function (xhr) {
+                    const response = xhr.responseJSON || {};
+                    setStatus(response.error || xhr.responseText || "Browse page request failed.", true);
+                    updateButtons(null);
+                }).always(function () {
+                    $("#node-input-browser-load,#node-input-browser-go").prop("disabled", false);
+                });
+            };
+
+            setSelectedItems(selectedItems());
+            $("#node-input-browser-load").on("click", function (event) {
+                event.preventDefault();
+                requestPage(true);
+            });
+            $("#node-input-browser-go").on("click", function (event) {
+                event.preventDefault();
+                requestPage(false);
+            });
+            $("#node-input-browser-prev").on("click", function (event) {
+                event.preventDefault();
+                const page = Math.max(1, Number.parseInt($("#node-input-page").val(), 10) || 1);
+                $("#node-input-page").val(Math.max(1, page - 1));
+                requestPage(false);
+            });
+            $("#node-input-browser-next").on("click", function (event) {
+                event.preventDefault();
+                const page = Math.max(1, Number.parseInt($("#node-input-page").val(), 10) || 1);
+                $("#node-input-page").val(page + 1);
+                requestPage(false);
+            });
+            $("#node-input-browser-clear").on("click", function (event) {
+                event.preventDefault();
+                setSelectedItems([]);
+                setStatus("Selection cleared.", false);
+            });
+            updateButtons(null);
+        }
+    });
+</script>
+
+<script type="text/html" data-template-name="opcda-browse-paged">
+    <style>
+        .opcda-recon-browser-toolbar button {
+            margin-right: 4px;
+        }
+        .opcda-recon-browser-meta {
+            margin: 6px 0;
+            color: #555;
+            font-size: 12px;
+        }
+        .opcda-recon-browser-list {
+            width: 90%;
+            max-height: 240px;
+            overflow: auto;
+            border: 1px solid #ccc;
+            background: #fff;
+            padding: 4px;
+        }
+        .opcda-recon-browser-list .opcda-recon-browser-item {
+            display: flex;
+            width: 100%;
+            box-sizing: border-box;
+            align-items: flex-start;
+            gap: 6px;
+            padding: 4px 6px;
+            cursor: pointer;
+            border-radius: 3px;
+            word-break: break-all;
+        }
+        .opcda-recon-browser-list .opcda-recon-browser-checkbox {
+            width: auto !important;
+            min-width: 0;
+            max-width: none;
+            margin-top: 2px;
+            flex: 0 0 auto;
+            margin-right: 6px;
+        }
+        .opcda-recon-browser-list .opcda-recon-browser-item-label {
+            flex: 1 1 auto;
+        }
+        .opcda-recon-browser-list .opcda-recon-browser-item:hover {
+            background: #eef5ff;
+        }
+        .opcda-recon-browser-list .opcda-recon-browser-item.selected {
+            background: #cfe8ff;
+            font-weight: bold;
+        }
+        .opcda-recon-browser-empty {
+            padding: 6px;
+            color: #777;
+        }
+    </style>
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name">
+    </div>
+    <div class="form-row">
+        <label for="node-input-connection"><i class="fa fa-globe"></i> Connection</label>
+        <input type="text" id="node-input-connection">
+    </div>
+    <div class="form-row">
+        <label for="node-input-progId"><i class="fa fa-cog"></i> ProgID</label>
+        <input type="text" id="node-input-progId" placeholder="Kepware.KEPServerEX.V6">
+    </div>
+    <div class="form-row">
+        <label for="node-input-filter"><i class="fa fa-filter"></i> Filter</label>
+        <input type="text" id="node-input-filter" placeholder="optional, e.g. *Temperature*">
+    </div>
+    <div class="form-row">
+        <label for="node-input-page"><i class="fa fa-bookmark"></i> Page</label>
+        <input type="number" id="node-input-page" style="width:100px;">
+        <span style="margin-left:12px;">Items/page</span>
+        <input type="number" id="node-input-pageSize" style="width:100px;">
+    </div>
+    <div class="form-row opcda-recon-browser-toolbar">
+        <label>&nbsp;</label>
+        <button id="node-input-browser-load" class="red-ui-button" type="button">Load / Refresh</button>
+        <button id="node-input-browser-prev" class="red-ui-button" type="button">Previous</button>
+        <button id="node-input-browser-go" class="red-ui-button" type="button">Go</button>
+        <button id="node-input-browser-next" class="red-ui-button" type="button">Next</button>
+    </div>
+    <div class="form-row">
+        <label>&nbsp;</label>
+        <div class="opcda-recon-browser-meta">
+            <div id="node-input-browser-mode">Browse mode: not loaded</div>
+            <div id="node-input-browser-cache">Cache: not loaded</div>
+            <div id="node-input-browser-count">Page count: 0</div>
+            <div id="node-input-browser-status"></div>
+        </div>
+    </div>
+    <div class="form-row">
+        <label><i class="fa fa-list"></i> Items</label>
+        <div id="node-input-browser-list" class="opcda-recon-browser-list"></div>
+    </div>
+    <div class="form-row">
+        <label for="node-input-selectedItemsDisplay"><i class="fa fa-check"></i> Selected</label>
+        <textarea id="node-input-selectedItemsDisplay" rows="4" readonly style="width:70%;" placeholder="Selected item IDs will appear here"></textarea>
+        <div style="margin-left:105px;color:#555;font-size:12px;" id="node-input-selectedItemsCount">No items selected</div>
+        <input type="hidden" id="node-input-itemId">
+        <textarea id="node-input-itemIds" style="display:none;"></textarea>
+    </div>
+    <div class="form-row">
+        <label>&nbsp;</label>
+        <button id="node-input-browser-clear" class="red-ui-button" type="button">Clear Selection</button>
+    </div>
+</script>
+
+<script type="text/html" data-help-name="opcda-browse-paged">
+    <p>Provides an editor-side paged picker for long flat OPC DA item lists.</p>
+    <p>The picker requires the selected OPC DA connection to be deployed before loading pages, so credentials stay in the Node-RED runtime.</p>
+    <p>It shows whether native browsing is using <code>IOPCBrowse</code> continuation paging or the flat enumerator cache fallback.</p>
+    <p>Use the checkboxes to select multiple items across pages. Selections persist while paging/filtering until you click <code>Clear Selection</code>.</p>
+    <p>On input, the saved items are emitted as <code>msg.itemIds</code> and <code>msg.payload.itemIds</code>. The first selected item is also emitted as <code>msg.itemId</code> for older single-read flows.</p>
+</script>
+
+<script type="text/javascript">
+    RED.nodes.registerType("opcda-read", {
+        category: "OPC DA",
+        color: "#d8bfd8",
+        defaults: {
+            name: { value: "" },
+            connection: { value: "", type: "opcda-connection", required: true },
+            progId: { value: "", required: true },
+            itemId: { value: "", required: true },
+            mode: { value: "sync" }
+        },
+        inputs: 1,
+        outputs: 1,
+        icon: "font-awesome/fa-sign-in",
+        label: function () {
+            return this.name || "opcda read";
+        }
+    });
+</script>
+
+<script type="text/html" data-template-name="opcda-read">
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name">
+    </div>
+    <div class="form-row">
+        <label for="node-input-connection"><i class="fa fa-globe"></i> Connection</label>
+        <input type="text" id="node-input-connection">
+    </div>
+    <div class="form-row">
+        <label for="node-input-progId"><i class="fa fa-cog"></i> ProgID</label>
+        <input type="text" id="node-input-progId">
+    </div>
+    <div class="form-row">
+        <label for="node-input-itemId"><i class="fa fa-tag"></i> Item ID</label>
+        <input type="text" id="node-input-itemId">
+    </div>
+    <div class="form-row">
+        <label for="node-input-mode"><i class="fa fa-random"></i> Mode</label>
+        <select id="node-input-mode">
+            <option value="sync">sync</option>
+            <option value="async">async</option>
+        </select>
+    </div>
+</script>
+
+<script type="text/html" data-help-name="opcda-read">
+    <p>Reads an OPC DA item. <code>msg.progId</code>, <code>msg.itemId</code>, and <code>msg.mode</code> can override the configured values.</p>
+</script>
+
+<script type="text/javascript">
+    RED.nodes.registerType("opcda-read-batch", {
+        category: "OPC DA",
+        color: "#d8bfd8",
+        defaults: {
+            name: { value: "" },
+            connection: { value: "", type: "opcda-connection", required: true },
+            progId: { value: "" },
+            itemIds: { value: "" },
+            chunkSize: { value: 500, validate: RED.validators.number() }
+        },
+        inputs: 1,
+        outputs: 1,
+        icon: "font-awesome/fa-list",
+        label: function () {
+            return this.name || "opcda read batch";
+        }
+    });
+</script>
+
+<script type="text/html" data-template-name="opcda-read-batch">
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name">
+    </div>
+    <div class="form-row">
+        <label for="node-input-connection"><i class="fa fa-globe"></i> Connection</label>
+        <input type="text" id="node-input-connection">
+    </div>
+    <div class="form-row">
+        <label for="node-input-progId"><i class="fa fa-cog"></i> ProgID</label>
+        <input type="text" id="node-input-progId" placeholder="optional if msg.progId or msg.payload.progId is set">
+    </div>
+    <div class="form-row">
+        <label for="node-input-itemIds"><i class="fa fa-list"></i> Item IDs</label>
+        <textarea id="node-input-itemIds" rows="8" style="width:70%;" placeholder="optional if msg.itemIds or msg.payload.itemIds is set&#10;Channel1.Device1.Tag1&#10;Channel1.Device1._System._ScanRateMs"></textarea>
+    </div>
+    <div class="form-row">
+        <label for="node-input-chunkSize"><i class="fa fa-cubes"></i> Chunk size</label>
+        <input type="number" id="node-input-chunkSize" min="1" max="1000" placeholder="500">
+    </div>
+</script>
+
+<script type="text/html" data-help-name="opcda-read-batch">
+    <p>Synchronously reads multiple OPC DA items with one OPC group and one read call per chunk.</p>
+    <p>Configured values can be overridden by <code>msg.progId</code>, <code>msg.itemIds</code>, <code>msg.chunkSize</code>, or the same properties under <code>msg.payload</code>.</p>
+    <p><code>chunkSize</code> defaults to 500 and is clamped by the native addon to 1..1000.</p>
+    <p>Output <code>msg.payload.results</code> preserves input order and contains per-item success, value, quality, timestamp, data type, access rights, and error text.</p>
+</script>
+
+<script type="text/javascript">
+    RED.nodes.registerType("opcda-subscribe", {
+        category: "OPC DA",
+        color: "#c7e9c0",
+        defaults: {
+            name: { value: "" },
+            connection: { value: "", type: "opcda-connection", required: true },
+            progId: { value: "", required: true },
+            itemIds: { value: "", required: true },
+            updateRateMs: { value: 1000, validate: RED.validators.number() }
+        },
+        inputs: 0,
+        outputs: 1,
+        icon: "font-awesome/fa-rss",
+        label: function () {
+            return this.name || "opcda subscribe";
+        }
+    });
+</script>
+
+<script type="text/html" data-template-name="opcda-subscribe">
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name">
+    </div>
+    <div class="form-row">
+        <label for="node-input-connection"><i class="fa fa-globe"></i> Connection</label>
+        <input type="text" id="node-input-connection">
+    </div>
+    <div class="form-row">
+        <label for="node-input-progId"><i class="fa fa-cog"></i> ProgID</label>
+        <input type="text" id="node-input-progId" placeholder="Kepware.KEPServerEX.V6">
+    </div>
+    <div class="form-row">
+        <label for="node-input-itemIds"><i class="fa fa-list"></i> Item IDs</label>
+        <textarea id="node-input-itemIds" rows="6" style="width:70%;" placeholder="Channel1.Device1.Tag1&#10;Channel1.Device1._System._ScanRateMs"></textarea>
+    </div>
+    <div class="form-row">
+        <label for="node-input-updateRateMs"><i class="fa fa-clock-o"></i> Update ms</label>
+        <input type="number" id="node-input-updateRateMs" placeholder="1000">
+    </div>
+</script>
+
+<script type="text/html" data-help-name="opcda-subscribe">
+    <p>Subscribes to OPC DA data changes. The subscription starts when the flow is deployed and stops on redeploy or shutdown.</p>
+    <p>Enter one item ID per line. Each changed item emits one message.</p>
+    <p>Output: <code>msg.topic</code> is the item ID, <code>msg.payload</code> is the value, and <code>msg.opcda</code> contains metadata such as quality and timestamp.</p>
+</script>
+
+<script type="text/javascript">
+    RED.nodes.registerType("opcda-write", {
+        category: "OPC DA",
+        color: "#f7c6c7",
+        defaults: {
+            name: { value: "" },
+            connection: { value: "", type: "opcda-connection", required: true },
+            progId: { value: "", required: true },
+            itemId: { value: "", required: true },
+            mode: { value: "sync" },
+            type: { value: "string" },
+            value: { value: "" },
+            enableWrites: { value: false }
+        },
+        inputs: 1,
+        outputs: 1,
+        icon: "font-awesome/fa-sign-out",
+        label: function () {
+            return this.name || "opcda write";
+        }
+    });
+</script>
+
+<script type="text/html" data-template-name="opcda-write">
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name">
+    </div>
+    <div class="form-row">
+        <label for="node-input-connection"><i class="fa fa-globe"></i> Connection</label>
+        <input type="text" id="node-input-connection">
+    </div>
+    <div class="form-row">
+        <label for="node-input-progId"><i class="fa fa-cog"></i> ProgID</label>
+        <input type="text" id="node-input-progId">
+    </div>
+    <div class="form-row">
+        <label for="node-input-itemId"><i class="fa fa-tag"></i> Item ID</label>
+        <input type="text" id="node-input-itemId">
+    </div>
+    <div class="form-row">
+        <label for="node-input-mode"><i class="fa fa-random"></i> Mode</label>
+        <select id="node-input-mode">
+            <option value="sync">sync</option>
+            <option value="async">async</option>
+        </select>
+    </div>
+    <div class="form-row">
+        <label for="node-input-type"><i class="fa fa-code"></i> Type</label>
+        <select id="node-input-type">
+            <option value="bool">bool</option>
+            <option value="i2">i2</option>
+            <option value="i4">i4</option>
+            <option value="ui2">ui2</option>
+            <option value="ui4">ui4</option>
+            <option value="r4">r4</option>
+            <option value="r8">r8</option>
+            <option value="string">string</option>
+        </select>
+    </div>
+    <div class="form-row">
+        <label for="node-input-value"><i class="fa fa-pencil"></i> Default value</label>
+        <input type="text" id="node-input-value">
+    </div>
+    <div class="form-row">
+        <label>&nbsp;</label>
+        <input type="checkbox" id="node-input-enableWrites" style="display:inline-block; width:auto; vertical-align:top;">
+        <label for="node-input-enableWrites" style="width:70%;">Enable writes for this node</label>
+    </div>
+</script>
+
+<script type="text/html" data-help-name="opcda-write">
+    <p>Writes an OPC DA item. Writes are blocked unless this node has <b>Enable writes</b> checked and each input message sets <code>msg.allowWrite === true</code>.</p>
+    <p>The value is taken from <code>msg.payload</code> when present, otherwise the configured default value is used.</p>
+</script>

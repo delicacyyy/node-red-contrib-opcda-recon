@@ -1,0 +1,138 @@
+[
+  {
+    "id": "96fb44948653f880",
+    "type": "tab",
+    "label": "OPC DA Recon demo",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "77e4544144f455f9",
+    "type": "opcda-connection",
+    "name": "Local OPC DA",
+    "host": "localhost",
+    "progId": "",
+    "domain": ""
+  },
+  {
+    "id": "d81ed11a3d7bdcae",
+    "type": "inject",
+    "z": "96fb44948653f880",
+    "name": "Discover servers",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 140,
+    "y": 80,
+    "wires": [
+      [
+        "f4cbf399127c2dd1"
+      ]
+    ]
+  },
+  {
+    "id": "f4cbf399127c2dd1",
+    "type": "opcda-discover",
+    "z": "96fb44948653f880",
+    "name": "",
+    "connection": "77e4544144f455f9",
+    "host": "",
+    "x": 350,
+    "y": 80,
+    "wires": [
+      [
+        "54b72d1cd6206acd"
+      ]
+    ]
+  },
+  {
+    "id": "54b72d1cd6206acd",
+    "type": "debug",
+    "z": "96fb44948653f880",
+    "name": "Discovery result",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 580,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "41c10f4d2673c545",
+    "type": "inject",
+    "z": "96fb44948653f880",
+    "name": "Read placeholder item",
+    "props": [
+      {
+        "p": "progId",
+        "v": "Kepware.KEPServerEX.V6",
+        "vt": "str"
+      },
+      {
+        "p": "itemId",
+        "v": "Channel1.Device1.Tag1",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "x": 150,
+    "y": 160,
+    "wires": [
+      [
+        "4c1e70c8d196cdf3"
+      ]
+    ]
+  },
+  {
+    "id": "4c1e70c8d196cdf3",
+    "type": "opcda-read",
+    "z": "96fb44948653f880",
+    "name": "",
+    "connection": "77e4544144f455f9",
+    "progId": "",
+    "itemId": "",
+    "mode": "sync",
+    "x": 360,
+    "y": 160,
+    "wires": [
+      [
+        "cb16f14150319b9d"
+      ]
+    ]
+  },
+  {
+    "id": "cb16f14150319b9d",
+    "type": "debug",
+    "z": "96fb44948653f880",
+    "name": "Read result",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 570,
+    "y": 160,
+    "wires": []
+  }
+]

@@ -8,16 +8,16 @@ This package provides discovery, status, browse, sync/async read, batch sync rea
 
 Paged OPC item browser with multi-select support:
 
-![Paged OPC item browser with selected items](asset/showoff1.png)
+![Paged OPC item browser with selected items](https://raw.githubusercontent.com/delicacyyy/node-red-contrib-opcda-recon/main/asset/showoff1.png)
 
 Node-RED flow using OPC DA browse/read nodes:
 
-![Node-RED OPC DA flow example](asset/showoff2.png)
+![Node-RED OPC DA flow example](https://raw.githubusercontent.com/delicacyyy/node-red-contrib-opcda-recon/main/asset/showoff2.png)
 
 ## Current scope
 
 - Windows only
-- x64 only
+- x64 and x86/ia32
 - Native raw Node-API addon
 - No `node-addon-api` dependency
 - No shelling out to `opcclient-recon.exe`
@@ -49,7 +49,25 @@ npm install
 npm run build
 ```
 
-I did not run installation automatically. You can run those commands yourself when you are ready.
+`npm run build` builds for the active Node.js process architecture. Native Node.js addons must match the Node.js runtime that loads them: 64-bit Node-RED needs an x64 build, and 32-bit Node-RED needs an ia32 build.
+
+To build explicitly for one architecture:
+
+```powershell
+npm run build:x64
+npm run build:x86
+```
+
+With `nvm-windows`, switch to a 32-bit Node.js runtime before testing the x86 build:
+
+```powershell
+nvm use 22.20.0 32
+node -p "process.version + ' ' + process.platform + ' ' + process.arch"
+npm run build:x86
+npm run test:native
+```
+
+The architecture check should print `win32 ia32`. If it prints `win32 x64`, the process will not be able to load a 32-bit `.node` addon.
 
 The build expects the OPC Foundation headers in the usual OPC Core Components Redistributable path:
 
@@ -67,6 +85,22 @@ From your Node-RED local directory:
 cd <node-red-user-dir>
 npm install <path-to-node-red-contrib-opcda-recon>
 ```
+
+Because this package contains `binding.gyp`, npm runs the default native addon install lifecycle during local path installs:
+
+```text
+node-gyp rebuild
+```
+
+That rebuild uses the Node.js runtime that is running npm from the Node-RED user directory. If Node-RED is running on 32-bit Node.js, install from that same 32-bit environment so npm builds an ia32 addon. If it is running on 64-bit Node.js, install from the 64-bit environment so npm builds an x64 addon.
+
+To install the package without rebuilding the native addon, disable lifecycle scripts:
+
+```powershell
+npm install --ignore-scripts <path-to-node-red-contrib-opcda-recon>
+```
+
+Only use `--ignore-scripts` when `build\Release\opcda_recon.node` already exists for the same architecture as the Node-RED runtime. Local path installs can link back to the source checkout, so rebuilding from different x86 and x64 Node-RED environments may overwrite the same `build` folder; the last rebuild wins.
 
 Then restart Node-RED and look for the OPC DA Recon nodes in the palette.
 

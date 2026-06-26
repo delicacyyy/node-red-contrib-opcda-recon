@@ -4,7 +4,9 @@
   "description": "Windows OPC DA nodes for Node-RED backed by a native Node-API addon.",
   "main": "nodes/opcda.js",
   "scripts": {
-    "build": "node-gyp rebuild --arch=x64",
+    "build": "node-gyp rebuild",
+    "build:x64": "node-gyp rebuild --arch=x64",
+    "build:x86": "node-gyp rebuild --arch=ia32",
     "clean": "node-gyp clean",
     "test:hello": "node test/hello-world.js",
     "test:load": "node test/load-addon.js",
@@ -23,13 +25,14 @@
     "win32"
   ],
   "cpu": [
-    "x64"
+    "x64",
+    "ia32"
   ],
   "engines": {
     "node": ">=18"
   },
   "devDependencies": {
-    "node-gyp": "^11.0.0"
+    "node-gyp": "^12.4.0"
   },
   "node-red": {
     "version": ">=3.0.0",
